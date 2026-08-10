@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulse — Fitness Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="pulse-dot"></span>
+      <h1>Pulse</h1>
+    </div>
+    <span class="date-label" id="todayLabel">Today</span>
+  </header>
+
+  <main class="dashboard">
+
+    <!-- Ring summary -->
+    <section class="rings">
+      <div class="ring-card">
+        <div class="ring" id="stepsRing" style="--pct: 0;">
+          <div class="ring-hole">
+            <strong id="stepsValue">0</strong>
+            <span>steps</span>
+          </div>
+        </div>
+        <p class="ring-goal">Goal 8,000</p>
+      </div>
+
+      <div class="ring-card">
+        <div class="ring ring-cal" id="calRing" style="--pct: 0;">
+          <div class="ring-hole">
+            <strong id="calValue">0</strong>
+            <span>kcal</span>
+          </div>
+        </div>
+        <p class="ring-goal">Goal 500</p>
+      </div>
+
+      <div class="ring-card">
+        <div class="ring ring-min" id="minRing" style="--pct: 0;">
+          <div class="ring-hole">
+            <strong id="minValue">0</strong>
+            <span>min</span>
+          </div>
+        </div>
+        <p class="ring-goal">Goal 30</p>
+      </div>
+    </section>
+
+    <!-- Log entry form -->
+    <section class="log-form card">
+      <h2>Log activity</h2>
+      <div class="form-row">
+        <select id="activityType">
+          <option value="steps">Steps</option>
+          <option value="workout">Workout</option>
+          <option value="calories">Calories burned</option>
+        </select>
+        <input id="activityDetail" type="text" placeholder="e.g. Morning run" />
+      </div>
+      <div class="form-row">
+        <input id="activityValue" type="number" min="0" placeholder="Amount" />
+        <span class="unit-label" id="unitLabel">steps</span>
+        <button id="addEntryBtn" class="btn-add">Add</button>
+      </div>
+    </section>
+
+    <!-- Weekly chart -->
+    <section class="card weekly-card">
+      <h2>Last 7 days · steps</h2>
+      <div class="bar-chart" id="barChart"></div>
+    </section>
+
+    <!-- Today's entries -->
+    <section class="card entries-card">
+      <h2>Today's log</h2>
+      <ul id="entriesList" class="entries-list"></ul>
+      <p id="noEntries" class="empty-note hidden">No activity logged today. Add your first entry above.</p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
